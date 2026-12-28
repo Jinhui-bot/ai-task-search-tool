@@ -1,0 +1,31 @@
+# 运行时生成（包含个人会话内容，请勿提交）
+index.db
+index.db-*
+config.json
+_selftest.txt
+_screenshot_log.txt
+
+# 构建产物 / 本地工具
+build/
+dist/
+release/
+*.spec
+vendor/
+.tools/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# 项目本地记忆
+.workbuddy-ai/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,48 @@
+name: 🔌 新增 Agent 适配
+description: 提议支持一个新的 AI Agent 工具，或补充已有工具的本地数据位置
+title: "[Agent] "
+labels: ["new-agent"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 工具名称与官网 / 仓库地址
+      placeholder: 例如：Cursor — https://cursor.com
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: 运行平台
+      placeholder: 例如 Windows 11 / macOS 15 / Linux
+    validations:
+      required: true
+
+  - type: input
+    id: path
+    attributes:
+      label: 本地会话数据位置
+      placeholder: 例如 %APPDATA%\Cursor\User\workspaceStorage\<hash>\state.vscdb
+    validations:
+      required: true
+
+  - type: textarea
+    id: format
+    attributes:
+      label: 数据格式说明
+      description: 文件类型（jsonl / sqlite / json…）与关键字段，可贴脱敏后的样例结构
+      placeholder: |
+        例如：sqlite，表 conversations(id, title, created_at) 与 messages(conversation_id, role, content)
+        或：jsonl，每行 {"type":"user","message":{"role":"user","content":[{"type":"text","text":"..."}]}}
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: offer
+    attributes:
+      label: 你愿意提供什么帮助？
+      options:
+        - label: 我可以提供脱敏后的样例文件结构
+        - label: 我可以帮忙测试
+        - label: 我可以提交 PR
